@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUSEVERSE — Experience history. Explore the world.</title>
+  <meta name="description" content="MUSEVERSE is an AI-powered virtual exploration platform. Walk through world heritage, landmarks and natural wonders from your phone, laptop or VR headset.">
+  <meta name="theme-color" content="#FBFAF7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Icon set: SF Symbols-style line icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 8.5V6.75C3.5 6.06 4.06 5.5 4.75 5.5h14.5c.69 0 1.25.56 1.25 1.25V8.5a2 2 0 0 0 0 4v1.75c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25V12.5a2 2 0 0 0 0-4Z" transform="translate(0 1.5)"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-figure" viewBox="0 0 24 24"><circle cx="11" cy="4.6" r="1.6"/><path d="M11 7.5v5.5h5l2 5.5"/><path d="M11 9.75h4"/><path d="M8.6 10.7a5.5 5.5 0 1 0 7.6 7.8"/></symbol>
+    <symbol id="i-display" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/><path d="M10.5 8.5v4l3.5-2-3.5-2Z"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.5 8.5c0-1.4 1.1-2.5 2.5-2.5h10c1.4 0 2.5 1.1 2.5 2.5v5c0 1.4-1.1 2.5-2.5 2.5h-2.2c-.7 0-1.3-.4-1.6-1l-.4-.8a.9.9 0 0 0-1.6 0l-.4.8c-.3.6-.9 1-1.6 1H7c-1.4 0-2.5-1.1-2.5-2.5v-5Z"/><path d="M4.5 10H3M21 10h-1.5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6L10 3.5Z"/><path d="M17.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5.5h8M8 4v1.5M10.5 5.5c-.6 3.4-2.9 6-5.5 7.5M6.5 8.5c.9 1.7 2.4 3.2 4 4"/><path d="M12.5 20l3.5-8.5 3.5 8.5M13.7 17h4.6"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><path d="M3.5 9 12 4l8.5 5H3.5Z"/><path d="M5.5 9.5v8M9.8 9.5v8M14.2 9.5v8M18.5 9.5v8M3 20h18M4 17.5h16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 12.5V5.25a1.5 1.5 0 0 1 3 0V11l4.6.9c1 .2 1.7 1.1 1.6 2.1l-.5 4.2A2 2 0 0 1 15.7 20H11a2 2 0 0 1-1.6-.8l-3.2-4.3a1.4 1.4 0 0 1 2.1-1.8l.7.7"/><path d="M6 6.5a4.5 4.5 0 0 1 9 0"/></symbol>
+    <symbol id="i-iphone" viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.5 5.25h3"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19l-1.5-3.5H4l-1.5 3.5Z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="16.5" cy="9" r="2.4"/><path d="M15.5 13.6c2.8-.3 5 1.9 5 4.9"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.5c1.6 1.5 3.5 2.3 5.5 2.3s3.9-.8 5.5-2.3V11M21.5 9v5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M4.5 16l4.5-5 3.5 3 6.5-7.5"/><path d="M15 6.5h4v4"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4c0 .6.4 1 1 1h2l8 4V5L7 9H5c-.6 0-1 .4-1 1Z"/><path d="M8 15l1.2 4.5M18 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5V9l-5 8.5c-.6 1 .1 2.5 1.3 2.5h10.4c1.2 0 1.9-1.4 1.3-2.5l-5-8.5V3.5"/><path d="M7.7 14.5h8.6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5c4-2 6.5 2 11 0v8c-4.5 2-7-2-11 0"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 13 11"/><path d="M10 19.5H4.5V14M4.5 19.5 11 13"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3.5" width="9" height="17" rx="1"/><path d="M14 9h4c.6 0 1 .4 1 1v10.5M3 20.5h18M8 7h3M8 10.5h3M8 14h3"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-4.5 8.5-6 13-3l4-2.5v11L16 15c-4.5 3-10 1.5-13-3Z"/><circle cx="8" cy="11" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4" ry="3.5"/><circle cx="6.5" cy="10.5" r="1.8"/><circle cx="17.5" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4.5h10M7 8.5h10M7 4.5h3.5a4 4 0 0 1 0 8H7l7.5 7"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v14M6.5 13l5.5 5.5 5.5-5.5"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#room-1">Skip to the galleries</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="MUSEVERSE home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V14a11 11 0 0 1 22 0v13"/><path d="M10 27V15a6 6 0 0 1 12 0v12"/><path d="M3 27h26"/></svg>
+    <span>MUSEVERSE</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#hall">The hall</a>
+    <a href="#room-2">The platform</a>
+    <a href="#room-5">Roadmap</a>
+    <a href="#room-7">Tickets</a>
+  </nav>
+  <button class="guide-toggle" id="guideToggle" type="button" aria-pressed="false">
+    <svg class="ico"><use href="#i-speaker"/></svg><span>Audio guide</span>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- ENTRANCE + HALL: the doors open, then you walk down a 3D corridor -->
+<section class="hall" id="hall" aria-label="Entrance and the hall of destinations">
+  <div class="hall-view">
+    <div class="world" id="world">
+      <div class="ceiling"></div>
+      <div class="floor"><div class="runner"></div></div>
+      <div class="wall wall-left" id="wallLeft"></div>
+      <div class="wall wall-right" id="wallRight"></div>
+      <div class="end-wall">
+        <div class="end-arch"><p>The galleries continue below</p></div>
+      </div>
+    </div>
+    <div class="facade" id="entrance" aria-label="Museum entrance" data-guide="Welcome to MUSEVERSE. Scroll to open the doors and step inside. Turn the guide on and I will describe each gallery and room as you reach it.">
+      <div class="facade-wall" aria-hidden="true"></div>
+      <p class="lintel" aria-hidden="true">MUSEVERSE</p>
+      <div class="doorway">
+        <div class="door door-left"><span class="handle"></span></div>
+        <div class="door door-right"><span class="handle"></span></div>
+      </div>
+      <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="plaque plaque-left">
+        <h1>Experience history. Explore the world. Beyond boundaries.</h1>
+        <p>An AI-powered virtual exploration platform for anyone, anywhere.</p>
+      </div>
+      <div class="plaque plaque-right">
+        <dl>
+          <div><dt>Open</dt><dd>Every day, from home</dd></div>
+          <div><dt>Admission</dt><dd>From ₹99 per destination</dd></div>
+          <div><dt>Access</dt><dd>Phone, laptop or VR headset</dd></div>
+        </dl>
+      </div>
+      <p class="scroll-cue"><svg class="ico"><use href="#i-down"/></svg>Scroll to step inside</p>
+    </div>
+    <div class="hud" id="hud" aria-live="polite">
+      <p class="hud-count" id="hudCount">Gallery 1 of 8</p>
+      <h2 class="hud-title" id="hudTitle">Taj Mahal, Agra</h2>
+      <p class="hud-text" id="hudText">Indian heritage. One of the three launch experiences.</p>
+      <div class="hud-bar"><span id="hudBar"></span></div>
+    </div>
+  </div>
+  <!-- the same exhibits as a plain list: used for reduced motion and as the data source -->
+  <ol class="exhibits" id="exhibits">
+    <li data-art="taj" data-place="Agra, India" data-tag="Launch experience">
+      <h3>Taj Mahal</h3><p>Indian heritage. One of the three launch experiences.</p></li>
+    <li data-art="aurora" data-place="Arctic Circle" data-tag="Launch experience">
+      <h3>Northern Lights</h3><p>The sky itself, as a destination. A launch experience.</p></li>
+    <li data-art="eiffel" data-place="Paris, France" data-tag="Launch experience">
+      <h3>Eiffel Tower</h3><p>An international landmark, shown here as the launch example.</p></li>
+    <li data-art="colosseum" data-place="Rome, Italy" data-tag="Coming next">
+      <h3>Colosseum</h3><p>Stand in the arena where Rome gathered.</p></li>
+    <li data-art="greatwall" data-place="China" data-tag="Coming next">
+      <h3>Great Wall</h3><p>Walk the ridgeline without the climb.</p></li>
+    <li data-art="alps" data-place="Switzerland" data-tag="Coming next">
+      <h3>Swiss Alps</h3><p>Snowlines and valleys, in every season.</p></li>
+    <li data-art="underwater" data-place="Under the sea" data-tag="Beyond tourism">
+      <h3>Underwater</h3><p>Reefs and open water, no diving licence needed.</p></li>
+    <li data-art="space" data-place="Beyond Earth" data-tag="Beyond tourism">
+      <h3>Space</h3><p>The last frontier, open to every visitor.</p></li>
+  </ol>
+</section>
+
+<!-- ROOM 1: the problem -->
+<section class="room" id="room-1" data-name="Why it matters"
+  data-guide="Room one. Why it matters. International travel is expensive and out of reach for many people. Financial, geographical and physical barriers limit exploration. Traditional virtual tours offer limited interaction. And people with disabilities face additional accessibility challenges. Our vision is to make global exploration accessible to everyone.">
+  <div class="room-head">
+    <p class="room-no">Room 1</p>
+    <h2>The world is out of reach for most people</h2>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <div class="cases">
+    <article class="case"><svg class="ico-l"><use href="#i-ticket"/></svg><h3>Travel costs too much</h3><p>International travel is expensive and inaccessible to many.</p></article>
+    <article class="case"><svg class="ico-l"><use href="#i-pin"/></svg><h3>Distance gets in the way</h3><p>Financial, geographical and physical barriers limit exploration.</p></article>
+    <article class="case"><svg class="ico-l"><use href="#i-display"/></svg><h3>Virtual tours stay flat</h3><p>Traditional virtual tours offer limited interaction.</p></article>
+    <article class="case"><svg class="ico-l"><use href="#i-figure"/></svg><h3>Access is uneven</h3><p>People with disabilities face additional accessibility challenges.</p></article>
+  </div>
+  <p class="engraving">Making global exploration accessible to everyone.</p>
+</section>
+
+<!-- ROOM 2: the solution -->
+<section class="room room-tint" id="room-2" data-name="The platform"
+  data-guide="Room two. The platform. MUSEVERSE is an AI-powered virtual exploration platform that combines virtual reality, augmented reality and interactive technology. It offers immersive destination exploration, AI-powered virtual guides, multilingual narration, historical and cultural information, and accessibility features. The first version launches with three experiences: Indian heritage, an international landmark and the Northern Lights.">
+  <div class="room-head">
+    <p class="room-no">Room 2</p>
+    <h2>One platform, every destination</h2>
+    <p class="lede">An AI-powered virtual exploration platform combining VR, AR and interactive technology.</p>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <div class="features">
+    <div class="feature"><svg class="ico-l"><use href="#i-cube"/></svg><p>Immersive destination exploration</p></div>
+    <div class="feature"><svg class="ico-l"><use href="#i-sparkles"/></svg><p>AI-powered virtual guides</p></div>
+    <div class="feature"><svg class="ico-l"><use href="#i-translate"/></svg><p>Multilingual narration</p></div>
+    <div class="feature"><svg class="ico-l"><use href="#i-columns"/></svg><p>Historical and cultural information</p></div>
+    <div class="feature"><svg class="ico-l"><use href="#i-figure"/></svg><p>Accessibility features</p></div>
+  </div>
+  <div class="vitrine">
+    <h3>Opening with three experiences</h3>
+    <div class="vitrine-row">
+      <figure class="frame sm"><img src="assets/exhibits/taj.svg" alt="Painting of the Taj Mahal" loading="lazy"><figcaption>Indian heritage</figcaption></figure>
+      <figure class="frame sm"><img src="assets/exhibits/eiffel.svg" alt="Painting of the Eiffel Tower" loading="lazy"><figcaption>An international landmark</figcaption></figure>
+      <figure class="frame sm"><img src="assets/exhibits/aurora.svg" alt="Painting of the Northern Lights under a glass dome" loading="lazy"><figcaption>The Northern Lights</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM 3: USP -->
+<section class="room" id="room-3" data-name="What makes it different"
+  data-guide="Room three. What makes MUSEVERSE unique. AI-powered personalised exploration. Interactive VR and AR environments. An accessibility-first experience. Affordable smartphone and desktop access. And virtual exploration beyond traditional tourism. In short, MUSEVERSE makes global destinations immersive, affordable and inclusive through one platform.">
+  <div class="room-head">
+    <p class="room-no">Room 3</p>
+    <h2>What makes MUSEVERSE different</h2>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <div class="plinths">
+    <div class="plinth"><svg class="ico-l"><use href="#i-sparkles"/></svg><p>AI-powered, personalised exploration</p></div>
+    <div class="plinth"><svg class="ico-l"><use href="#i-hand"/></svg><p>Interactive VR and AR environments</p></div>
+    <div class="plinth tall"><svg class="ico-l"><use href="#i-figure"/></svg><p>An accessibility-first experience</p></div>
+    <div class="plinth"><svg class="ico-l"><use href="#i-iphone"/></svg><p>Affordable access on smartphone and desktop</p></div>
+    <div class="plinth"><svg class="ico-l"><use href="#i-globe"/></svg><p>Exploration beyond traditional tourism</p></div>
+  </div>
+  <p class="engraving">Immersive, affordable and inclusive, through one platform.</p>
+</section>
+
+<!-- ROOM 4: market -->
+<section class="room room-tint" id="room-4" data-name="Visitors and market"
+  data-guide="Room four. Who visits, and how big the opportunity is. Adoption of AI, VR and AR is growing, along with interest in virtual tourism and digital learning. The global VR market was valued at approximately 129 billion US dollars in 2025. Our visitors are students and educational institutions, travel enthusiasts and families, and senior citizens and people with disabilities. In India, we estimate a total addressable market of 1,200 crore rupees, a serviceable market of 120 crore, and an obtainable market of 1.2 crore.">
+  <div class="room-head">
+    <p class="room-no">Room 4</p>
+    <h2>Who visits, and how big the opportunity is</h2>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <div class="market">
+    <div class="market-left">
+      <ul class="facts">
+        <li><svg class="ico"><use href="#i-chart"/></svg>Growing adoption of AI, VR and AR.</li>
+        <li><svg class="ico"><use href="#i-cap"/></svg>Increasing interest in virtual tourism and digital learning.</li>
+      </ul>
+      <div class="stat"><p class="stat-n">USD 129 billion</p><p class="stat-l">Global VR market value in 2025 (approximate)</p></div>
+      <h3 class="sub">Our visitors</h3>
+      <div class="badges">
+        <div class="badge"><svg class="ico-l"><use href="#i-cap"/></svg><p>Students and educational institutions</p></div>
+        <div class="badge"><svg class="ico-l"><use href="#i-people"/></svg><p>Travel enthusiasts and families</p></div>
+        <div class="badge"><svg class="ico-l"><use href="#i-heart"/></svg><p>Senior citizens and people with disabilities</p></div>
+      </div>
+    </div>
+    <figure class="rotunda" aria-labelledby="rotunda-cap">
+      <svg viewBox="0 0 500 500" role="img" aria-label="Three nested circles: TAM 1,200 crore rupees, SAM 120 crore, SOM 1.2 crore">
+        <circle class="r1" cx="250" cy="250" r="236"/>
+        <circle class="r2" cx="250" cy="318" r="150"/>
+        <circle class="r3" cx="250" cy="392" r="66"/>
+        <text x="250" y="96" class="rt-l">TAM</text><text x="250" y="140" class="rt-n">₹1,200 crore</text>
+        <text x="250" y="232" class="rt-l">SAM</text><text x="250" y="272" class="rt-n">₹120 crore</text>
+        <text x="250" y="386" class="rt-l s">SOM</text><text x="250" y="414" class="rt-n s">₹1.2 crore</text>
+      </svg>
+      <figcaption id="rotunda-cap">Estimated Indian market</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ROOM 5: launch roadmap -->
+<section class="room" id="room-5" data-name="Road to opening"
+  data-guide="Room five. The road to opening day, in four phases. One: brand establishment, through a website, social media and collaborations. Two: beta testing, gathering user feedback and improving the platform. Three: the official launch of the website and app, with rentals and subscriptions. Four: expansion, with new destinations and tourism partnerships.">
+  <div class="room-head">
+    <p class="room-no">Room 5</p>
+    <h2>The road to opening day</h2>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <ol class="route">
+    <li><span class="stop"><svg class="ico"><use href="#i-megaphone"/></svg></span><h3>Brand establishment</h3><p>Website, social media and collaborations.</p></li>
+    <li><span class="stop"><svg class="ico"><use href="#i-flask"/></svg></span><h3>Beta testing</h3><p>User feedback and platform improvements.</p></li>
+    <li><span class="stop"><svg class="ico"><use href="#i-flag"/></svg></span><h3>Official launch</h3><p>Website, app, rentals and subscriptions.</p></li>
+    <li><span class="stop"><svg class="ico"><use href="#i-expand"/></svg></span><h3>Expansion</h3><p>New destinations and tourism partnerships.</p></li>
+  </ol>
+</section>
+
+<!-- ROOM 6: scalability floor plan -->
+<section class="room room-tint" id="room-6" data-name="Growing the collection"
+  data-guide="Room six. Growing the collection. In India: heritage sites, museums and natural destinations. Internationally: the Eiffel Tower, the Colosseum, the Great Wall and the Swiss Alps. Beyond tourism: wildlife, underwater and space exploration. And through partnerships with schools, universities, hotels and tourism boards.">
+  <div class="room-head">
+    <p class="room-no">Room 6</p>
+    <h2>New wings for a growing collection</h2>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <div class="plan">
+    <div class="wing w1"><svg class="ico-l"><use href="#i-columns"/></svg><h3>India wing</h3><p>Heritage sites, museums and natural destinations.</p></div>
+    <div class="wing w2"><svg class="ico-l"><use href="#i-globe"/></svg><h3>International wing</h3><p>Eiffel Tower, Colosseum, Great Wall and Swiss Alps.</p></div>
+    <div class="atrium" aria-hidden="true"><span>Atrium</span></div>
+    <div class="wing w3"><div class="wing-icons"><svg class="ico-l"><use href="#i-paw"/></svg><svg class="ico-l"><use href="#i-fish"/></svg><svg class="ico-l"><use href="#i-moon"/></svg></div><h3>Beyond tourism</h3><p>Wildlife, underwater and space exploration.</p></div>
+    <div class="wing w4"><svg class="ico-l"><use href="#i-building"/></svg><h3>Partners’ wing</h3><p>Schools, universities, hotels and tourism boards.</p></div>
+  </div>
+</section>
+
+<!-- ROOM 7: tickets -->
+<section class="room" id="room-7" data-name="Tickets"
+  data-guide="Room seven. Tickets. MUSEVERSE uses a hybrid model for consumers and institutions. A destination rental starts at 99 rupees. A monthly subscription is 299 rupees, and an annual subscription is 1,999 rupees. VR equipment can be rented daily or weekly, and institutions get customised packages. The major costs are technology development, AI integration, 3D modelling, licensing and marketing. Profit comes from recurring subscriptions and institutional partnerships.">
+  <div class="room-head">
+    <p class="room-no">Room 7</p>
+    <h2>Tickets for every kind of visitor</h2>
+    <p class="lede">A hybrid model: visitors buy what they need, institutions get packages built for them.</p>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+  <div class="tickets">
+    <article class="ticket"><div class="t-main"><p class="t-kind">For visitors</p><h3>Destination rental</h3><p class="t-price">₹99 <small>onwards</small></p></div><div class="t-stub"><svg class="ico"><use href="#i-pin"/></svg><span>One place</span></div></article>
+    <article class="ticket"><div class="t-main"><p class="t-kind">For visitors</p><h3>Monthly subscription</h3><p class="t-price">₹299 <small>a month</small></p></div><div class="t-stub"><svg class="ico"><use href="#i-ticket"/></svg><span>Every place</span></div></article>
+    <article class="ticket featured"><div class="t-main"><p class="t-kind">For visitors</p><h3>Annual subscription</h3><p class="t-price">₹1,999 <small>a year</small></p></div><div class="t-stub"><svg class="ico"><use href="#i-globe"/></svg><span>All year</span></div></article>
+    <article class="ticket"><div class="t-main"><p class="t-kind">For visitors</p><h3>VR equipment rental</h3><p class="t-price t-text">Daily or weekly</p></div><div class="t-stub"><svg class="ico"><use href="#i-headset"/></svg><span>Headset</span></div></article>
+    <article class="ticket"><div class="t-main"><p class="t-kind">For institutions</p><h3>Institutional packages</h3><p class="t-price t-text">Customised</p></div><div class="t-stub"><svg class="ico"><use href="#i-cap"/></svg><span>Schools and more</span></div></article>
+  </div>
+  <div class="ledger">
+    <div><h3>Where the money goes</h3><p>Technology development, AI integration, 3D modelling, licensing and marketing.</p></div>
+    <div><h3>How it becomes profitable</h3><p>Recurring subscriptions and institutional partnerships.</p></div>
+  </div>
+</section>
+
+<!-- EXIT -->
+<section class="exit" id="exit" data-name="Exit"
+  data-guide="Thank you for visiting MUSEVERSE. Experience history. Explore the world. Beyond boundaries. Explore without limits.">
+  <div class="exit-arch">
+    <p class="exit-small">Thank you for visiting</p>
+    <h2>Explore without limits.</h2>
+    <p class="exit-tag">Experience history. Explore the world. Beyond boundaries.</p>
+    <a class="cta" href="#top">Walk through again</a>
+  </div>
+  <footer class="credits">
+    <p><strong>MUSEVERSE</strong>, a concept presented by Sanjana Dutta for New Media Communications.</p>
+    <p>Illustrations are original artwork made for this site.</p>
+  </footer>
+</section>
+
+</main>
+
+<!-- floor plan: you are here -->
+<aside class="minimap" id="minimap" aria-label="Where you are">
+  <ol>
+    <li data-for="entrance">Entrance</li>
+    <li data-for="hall">Hall</li>
+    <li data-for="room-1">1</li><li data-for="room-2">2</li><li data-for="room-3">3</li><li data-for="room-4">4</li>
+    <li data-for="room-5">5</li><li data-for="room-6">6</li><li data-for="room-7">7</li>
+    <li data-for="exit">Exit</li>
+  </ol>
+  <p id="hereLabel">You are at the entrance</p>
+</aside>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
